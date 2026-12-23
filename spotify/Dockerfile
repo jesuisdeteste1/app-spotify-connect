@@ -29,12 +29,13 @@ RUN \
     && cargo install --force --locked bindgen-cli \
     && export PATH="$HOME/.cargo/bin:$PATH" \
     && cargo install \
+        --git https://github.com/librespot-org/librespot \
+        --branch dev \
         --locked \
         --no-default-features \
         --features "native-tls pulseaudio-backend with-libmdns" \
         --root /usr \
         --bin librespot \
-        --version "${LIBRESPOT_VERSION}" \
         --verbose \
         -- librespot \
     \
